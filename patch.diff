@@ -1,0 +1,28 @@
+*** Begin Patch
+*** Update File: src/hooks/useEditors.ts
+@@
+-    if (n.nodeType === 3) {
+-      let t = n.textContent || '';
+-      const onlyWS = /^\s*$/.test(t);
+-      if (settings.xmlIgnoreWhitespace) {
+-        if (onlyWS) return '';
+-        t = t.replace(/\s+/g, ' ').trim();
+-      }
+-      // NOTE: text value comparison stays case-sensitive.
+-      return T();
+-    }
++    if (n.nodeType === 3) {
++      let t = n.textContent || '';
++      const onlyWS = /^\s*$/.test(t);
++      if (settings.xmlIgnoreWhitespace) {
++        if (onlyWS) return '';
++        t = t.replace(/\s+/g, ' ').trim();
++      }
++      // Case-insensitive mode: normalize text content as well for equality check
++      if (!settings.xmlCaseSensitive) t = t.toLowerCase();
++      return T();
++    }
+@@
+-      const attrs = Array.from(el.attributes).map(a => [normName(a.name), a.value] as const);
++      const attrs = Array.from(el.attributes).map(a => [normName(a.name), settings.xmlCaseSensitive ? a.value : a.value.toLowerCase()] as const);
+*** End Patch

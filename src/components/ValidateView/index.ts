@@ -1,0 +1,2 @@
+export { ValidateView } from './ValidateView';
+
